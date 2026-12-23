@@ -1,0 +1,54 @@
+{
+  "eval_set_id": "credit_cards",
+  "name": "credit_cards",
+  "creation_timestamp": 1793258000.0,
+  "eval_cases": [
+    {
+      "eval_id": "credit_card_types",
+      "session_input": {
+        "app_name": "bank_agent",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv-credit-cards-1",
+          "creation_timestamp": 1793258000.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How many types of credit card are provided by Atenxion Bank?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Atenxion Bank offers 8 types of credit cards:\n\nEssential Credit Card – Earn up to 1% unlimited cashback.\nGSC Gold & Platinum Credit Cards – Exclusive perks for movie experiences.\nI'm Credit Card – No annual fee and no 1% foreign exchange conversion mark-up.\nInfinite Credit Card – Rewards you with Enrich Points and travel privileges.\nInfinite P Credit Card – By invitation only, with exclusive travel privileges.\nInfinite Doctor's Edition Credit Card – Premium travel card exclusively for doctors and dentists.\nSutera Platinum Credit Card – Earn up to 8X Reward Points on your spend.\nWISE Credit Card – Enjoy as much as 15% cashback on your spend.\nSource: Atenxion Bank | Credit Cards (https://demobank.atenxion.ai/credit-card)\n\nWould you like details on features, fees or eligibility for any of these cards?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "products_info_agent"
+                }
+              },
+              {
+                "name": "search_bank_knowledge",
+                "args": {
+                  "query": "how many types of credit cards does Atenxion Bank provide"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        }
+      ]
+    }
+  ]
+}

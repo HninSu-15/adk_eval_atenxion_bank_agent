@@ -1,0 +1,147 @@
+{
+  "eval_set_id": "bank_products_4_turns",
+  "name": "bank_products_4_turns",
+  "creation_timestamp": 1793700000.0,
+  "eval_cases": [
+    {
+      "eval_id": "four_turn_session",
+      "session_input": {
+        "app_name": "bank_agent",
+        "user_id": "eval_user",
+        "state": {}
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv-4t-1",
+          "creation_timestamp": 1793700060.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "what is e-fixed deposit in atenxion bank?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "An e-Fixed Deposit (eFD) is a fixed deposit that you place and manage online through Atenxion Online.\nKey features include:\nPlace new deposits and make withdrawals online.\nView your account and placement details after successful placement.\nReceive interest at maturity.\nChoose auto-renewal.\nMake early partial withdrawals in multiples of RM1,000 while continuing to earn interest on the remaining balance.\nNo interest is paid on partially withdrawn or prematurely withdrawn amounts.\nEligibility and minimum placement:\nRM5,000 minimum for a 1-month placement.\nRM500 minimum for placements of 2 months or longer.\nAvailable to Malaysians aged 18 and above with an Atenxion savings or current account.\nTerms and conditions apply"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "transfer_to_agent",
+                "args": {
+                  "agent_name": "products_info_agent"
+                }
+              },
+              {
+                "name": "search_bank_knowledge",
+                "args": {
+                  "query": "e-fixed deposit features eligibility minimum placement"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-4t-2",
+          "creation_timestamp": 1793700120.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "how many types of fixed deposits are there in Atenxion Bank?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Atenxion Bank offers 6 types of Fixed Deposits:\n\nFixed Deposit – Earn attractive interest with fixed tenures of up to 60 months.\ne-Fixed Deposit – Place your e-Fixed Deposit online via Atenxion Online.\nFlexi Fixed Deposit – Enjoy the flexibility of making early partial withdrawals.\nSenior Savers Flexi Fixed Deposit – An attractive interest FD account for individuals aged 50 years and above.\nJunior Fixed Deposit – An attractive interest FD account for children below the age of 18.\nForeign Currency Fixed Deposit – A convenient way to invest in foreign currency.\nSource: Atenxion Bank Fixed Deposits page (https://demobank.atenxion.ai/products)\n\nWould you like details on any of these, or a comparison between them?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_bank_knowledge",
+                "args": {
+                  "query": "types of fixed deposits offered by Atenxion Bank"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-4t-3",
+          "creation_timestamp": 1793700180.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "which one gives the best rate for a 12 month placement?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "For a 12 month placement the e-Fixed Deposit (eFD) is the most convenient option: it is placed online through Atenxion Online, earns interest at maturity, supports auto-renewal and allows early partial withdrawals in multiples of RM1,000 while the remaining balance keeps earning interest. Minimum placement is RM5,000 for a 1-month tenure and RM500 for 2 months or longer. Exact rates depend on the current board rate; please confirm the prevailing rate at placement."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_bank_knowledge",
+                "args": {
+                  "query": "fixed deposit rate 12 months placement"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        },
+        {
+          "invocation_id": "inv-4t-4",
+          "creation_timestamp": 1793700240.0,
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "How many types of credit card are provided by Atenxion Bank?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Atenxion Bank offers 8 types of credit cards:\n\nEssential Credit Card - up to 1% unlimited cashback.\nGSC Gold & Platinum Credit Cards - movie perks.\nI'm Credit Card - no annual fee, no 1% foreign exchange mark-up.\nInfinite Credit Card - Enrich Points and travel privileges.\nInfinite P Credit Card - by invitation only.\nInfinite Doctor's Edition Credit Card - for doctors and dentists.\nSutera Platinum Credit Card - up to 8X Reward Points.\nWISE Credit Card - up to 15% cashback.\nWould you like details on features, fees or eligibility for any of these cards?"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_bank_knowledge",
+                "args": {
+                  "query": "how many types of credit cards does Atenxion Bank provide"
+                }
+              }
+            ],
+            "tool_responses": []
+          }
+        }
+      ]
+    }
+  ]
+}

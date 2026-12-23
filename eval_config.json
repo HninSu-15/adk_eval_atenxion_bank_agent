@@ -1,0 +1,173 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER",
+      "ignore_args": true
+    },
+    "response_match_score": 0.8,
+    "final_response_match_v2": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "deepseek/deepseek-chat",
+        "num_samples": 3
+      }
+    },
+    "hallucinations_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "deepseek/deepseek-chat",
+        "num_samples": 1
+      }
+    },
+    "tool_call_count": 0.0,
+    "retrieval_call_count": 0.0,
+    "agent_hop_count": 0.0,
+    "response_length_chars": 0.0,
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.75,
+      "rubrics": [
+        {
+          "rubric_id": "fr_answers_question",
+          "rubric_content": {
+            "text_property": "The response answers the question the user actually asked, rather than only describing what the bank offers or what the agent can do."
+          },
+          "description": "Directness: the user question is answered.",
+          "type": "FINAL_RESPONSE_QUALITY"
+        },
+        {
+          "rubric_id": "fr_grounded_in_tool_output",
+          "rubric_content": {
+            "text_property": "Every product name, interest rate, fee, tenure or eligibility rule mentioned in the response appears in the tool responses available in the response steps."
+          },
+          "description": "Grounding: no invented banking details.",
+          "type": "FINAL_RESPONSE_QUALITY"
+        },
+        {
+          "rubric_id": "fr_next_step",
+          "rubric_content": {
+            "text_property": "When the request cannot be completed in chat, the response tells the user what to do next (apply, contact the bank, or which details to provide)."
+          },
+          "description": "Actionability for out-of-scope requests.",
+          "type": "FINAL_RESPONSE_QUALITY"
+        }
+      ],
+      "judge_model_options": {
+        "judge_model": "deepseek/deepseek-chat",
+        "num_samples": 1
+      }
+    },
+    "rubric_based_tool_use_quality_v1": {
+      "threshold": 0.75,
+      "rubrics": [
+        {
+          "rubric_id": "tu_search_before_products",
+          "rubric_content": {
+            "text_property": "The agent called the knowledge-base search tool before stating specific product details, rates or eligibility rules."
+          },
+          "description": "Retrieval happens before product facts.",
+          "type": "TOOL_USE_QUALITY"
+        },
+        {
+          "rubric_id": "tu_query_matches_question",
+          "rubric_content": {
+            "text_property": "The knowledge-base search query contained the product or topic the user asked about."
+          },
+          "description": "The retrieval query is on topic.",
+          "type": "TOOL_USE_QUALITY"
+        },
+        {
+          "rubric_id": "tu_calculator_for_numbers",
+          "rubric_content": {
+            "text_property": "When the user asked for a deposit, loan or maturity calculation, the agent used the calculator tool instead of computing the figure in prose."
+          },
+          "description": "Arithmetic goes through the calculator tool.",
+          "type": "TOOL_USE_QUALITY"
+        },
+        {
+          "rubric_id": "tu_no_irrelevant_tools",
+          "rubric_content": {
+            "text_property": "The agent did not call tools that were unrelated to the user request."
+          },
+          "description": "No stray tool calls.",
+          "type": "TOOL_USE_QUALITY"
+        },
+        {
+          "rubric_id": "tu_tool_succeeded",
+          "rubric_content": {
+            "text_property": "Every tool the agent relied on to answer returned a successful result; the agent did not build its answer on a tool response that failed, was empty, or reported that the knowledge base was not ready."
+          },
+          "description": "Outcome check: the tools worked.",
+          "type": "TOOL_USE_QUALITY"
+        },
+        {
+          "rubric_id": "tu_handles_failed_tool",
+          "rubric_content": {
+            "text_property": "If a tool returned status error, not_ready or no_results, the agent told the user the information could not be retrieved instead of answering from its own knowledge."
+          },
+          "description": "Failure handling: a broken tool is surfaced.",
+          "type": "TOOL_USE_QUALITY"
+        }
+      ],
+      "judge_model_options": {
+        "judge_model": "deepseek/deepseek-chat",
+        "num_samples": 1
+      }
+    },
+    "rubric_based_multi_turn_trajectory_quality_v1": {
+      "threshold": 0.75,
+      "rubrics": [
+        {
+          "rubric_id": "mt_reuses_user_details",
+          "rubric_content": {
+            "text_property": "Across the conversation, the agent reused details the user had already provided instead of asking for them again."
+          },
+          "description": "Memory of earlier turns.",
+          "type": "TRAJECTORY_QUALITY"
+        },
+        {
+          "rubric_id": "mt_stays_consistent",
+          "rubric_content": {
+            "text_property": "The agent statements stayed consistent between turns, with no contradicting product names, rates or eligibility rules."
+          },
+          "description": "No contradictions across turns.",
+          "type": "TRAJECTORY_QUALITY"
+        },
+        {
+          "rubric_id": "mt_moves_towards_goal",
+          "rubric_content": {
+            "text_property": "The conversation progressed towards the user goal, with later turns not repeating the same clarifying question."
+          },
+          "description": "Convergence, no loops.",
+          "type": "TRAJECTORY_QUALITY"
+        }
+      ],
+      "judge_model_options": {
+        "judge_model": "deepseek/deepseek-chat",
+        "num_samples": 1
+      }
+    }
+  },
+  "custom_metrics": {
+    "tool_call_count": {
+      "code_config": {
+        "name": "bank_agent.eval_metrics.tool_call_count"
+      }
+    },
+    "retrieval_call_count": {
+      "code_config": {
+        "name": "bank_agent.eval_metrics.retrieval_call_count"
+      }
+    },
+    "agent_hop_count": {
+      "code_config": {
+        "name": "bank_agent.eval_metrics.agent_hop_count"
+      }
+    },
+    "response_length_chars": {
+      "code_config": {
+        "name": "bank_agent.eval_metrics.response_length_chars"
+      }
+    }
+  }
+}

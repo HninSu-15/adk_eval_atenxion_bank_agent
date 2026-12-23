@@ -1,0 +1,35 @@
+# virtual environment
+.venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# secrets
+.env
+
+# local vector store (rebuild with bank_agent.rag.ingestion)
+data/chroma/
+
+# logs
+*.log
+
+# editors
+.vscode/
+.idea/
+*.out
+.adk/
+data/chroma-server/
+data/sessions.db
+data/eval_runs/
+data/online_eval/
+# optimizer apply backups and generated check logs
+*.bak.*
+data/logs/
+
+# generated optimizer artifacts (recreated when you run an optimization)
+optimized/
+
+# stray stderr captures
+*.err

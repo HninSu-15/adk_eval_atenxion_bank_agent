@@ -1,0 +1,49 @@
+# Atenxion Bank - local ADK 2 multi-agent app (Products Info RAG agent)
+# Python 3.11 (ADK 2.x requires >=3.10; 3.11 verified on this machine)
+#
+# Anaconda strips the pip wheel from ensurepip, so bootstrap the venv like this:
+#   python -m venv .venv --without-pip
+#   python -m pip --python .venv install --upgrade pip
+#   .\.venv\Scripts\pip.exe install -r requirements.txt
+#   .\.venv\Scripts\pip.exe freeze > requirements.lock.txt
+
+# ---------- Agent framework: ADK 2.x ----------
+# [eval] pulls the built-in evaluation dependencies
+# (pandas, rouge-score, nltk, tabulate, jinja2, openpyxl, xlrd, gepa,
+#  google-cloud-aiplatform[evaluation], google-cloud-texttospeech)
+google-adk[eval]==2.9.2
+
+# DeepSeek model connector. ADK requires litellm>=1.84.
+# SECURITY: never install litellm 1.82.7 or 1.82.8 (supply-chain compromise).
+litellm>=1.84
+
+# ---------- RAG pipeline (LangChain) ----------
+langchain
+langchain-community
+langchain-text-splitters
+langchain-chroma
+
+# ---------- Vector store: persistent local Chroma ----------
+chromadb>=1.0
+
+# ---------- Local embedding model ----------
+# model2vec = static embeddings computed with numpy: no torch, no ONNX Runtime.
+# This machine has C:/Windows/System32/onnxruntime.dll (v1.17) which makes
+# `import onnxruntime` fail with an access violation, so an ONNX backend is not
+# usable here. Uncomment the line below only if onnxruntime imports cleanly.
+model2vec
+# fastembed
+
+# ---------- Web crawling / HTML extraction ----------
+requests
+beautifulsoup4
+lxml
+
+# ---------- Configuration ----------
+python-dotenv
+
+# ---------- Streamlit UI (optional front end) ----------
+streamlit>=1.40
+# ADK's DatabaseSessionService drives SQLite via SQLAlchemy's ASYNC engine
+sqlalchemy>=2
+greenlet>=3

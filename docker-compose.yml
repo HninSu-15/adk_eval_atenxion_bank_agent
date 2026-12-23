@@ -1,0 +1,12 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    container_name: chroma-atenxion
+    ports:
+      - "8010:8000"
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"
+      IS_PERSISTENT: "TRUE"
+    volumes:
+      - ./data/chroma-server:/data
+    restart: unless-stopped
